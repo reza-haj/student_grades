@@ -1,22 +1,48 @@
 import csv
-
+SUBJECTS = ('ریاضی', 'علوم', 'ادبیات')
 def load_students(path):
     students = {}
     with open(path, 'r', encoding='utf-8', newline='')as csvfile:
+
         reader = csv.DictReader(csvfile)
+
+        required_columns = ('نام', *SUBJECTS)
+        if reader.fieldnames is None:
+            raise ValueError('CSV file is empty or has no header.')
+
+        missing_columns = [
+            column for column in required_columns
+            if column not in reader.fieldnames
+        ]
+
+        if missing_columns:
+            raise ValueError(
+                f'Missing columns in CSV: {missing_columns}'
+            )
         for raw in reader:
+            row_number = reader.line_num
             name = raw['نام']
-            students[name] = {
-                'ریاضی':int(raw['ریاضی']),
-                'علوم': int(raw['علوم']),
-                'ادبیات':int(raw['ادبیات'])}
+            if not name or not name.strip():
+                raise ValueError(
+                    f'Missing student name at row {row_number}'
+                )
+            grades = {}
+            for subject in SUBJECTS:
+                try :
+                    grades[subject] = int(raw[subject])
+                except(ValueError, TypeError):
+                    raise ValueError(
+                        f'Invalid grade for {name}, '
+                        f'subject {subject}, raw {row_number}'
+                    ) from None
+            students[name] = grades
     return students
 
 
-def student_average(students):
+def student_averages(students):
     average = {}
     for name, grades in students.items() :
-        average[name] = sum(grades.values())/ 3
+        average[name] = sum(grades.values())/ len(students)
     return average
         
 
@@ -51,7 +77,7 @@ def menu():
         choice = input('Please select an option: ')
 
         if choice == '1':
-            result = student_average(students)
+            result = student_averages(students)
 
             for name, avg in result.items():
                 print(f'{name}: {avg:.2f}')
