@@ -29,11 +29,12 @@ def best_and_worst(students, subject):
     worst = min(subject_student, key=subject_student.get)
     return best, worst
 
-def menu(students):
+def menu():
     try:
         students = load_students('students.csv')
     except FileNotFoundError:
             print('students.csv not found')
+            return 
     while True:
         print('\n' + '=' * 35)
         print('       STUDENT GRADE ANALYZER')
@@ -86,6 +87,9 @@ def menu(students):
         else:
             print('Invalid choice! Try again.')
 
+
+if __name__ == '__mail__':
+    menu()
         
 
 
