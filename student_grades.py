@@ -1,5 +1,6 @@
 import csv
 SUBJECTS = ('ریاضی', 'علوم', 'ادبیات')
+
 def load_students(path):
     students = {}
     with open(path, 'r', encoding='utf-8', newline='')as csvfile:
@@ -32,18 +33,18 @@ def load_students(path):
                     grades[subject] = int(raw[subject])
                 except(ValueError, TypeError):
                     raise ValueError(
-                        f'Invalid grade for {name}, '
-                        f'subject {subject}, raw {row_number}'
-                    ) from None
+                        f"Invalid grade for {name}, "
+                        f"subject {subject}, row {row_number}: {raw[subject]!r}"
+                    )
             students[name] = grades
     return students
 
 
-def student_averages(students):
-    average = {}
+def students_averages(students):
+    averages = {}
     for name, grades in students.items() :
-        average[name] = sum(grades.values())/ len(students)
-    return average
+        averages[name] = sum(grades.values())/ len(grades)
+    return averages
         
 
 
@@ -77,7 +78,7 @@ def menu():
         choice = input('Please select an option: ')
 
         if choice == '1':
-            result = student_averages(students)
+            result = students_averages(students)
 
             for name, avg in result.items():
                 print(f'{name}: {avg:.2f}')
