@@ -115,12 +115,10 @@ def test_best_and_worst_equal_grades():
     assert students[best]["ریاضی"] == 18
     assert students[worst]["ریاضی"] == 18
 
+
 def test_load_students_header_only(tmp_path):
-    file = tmp_path / 'students.csv'
-    file.write_text(
-        'نام,ریاضی,علوم,ادبیات\n',
-        encoding='utf-8'
-    )
+    file = tmp_path / "students.csv"
+    file.write_text("نام,ریاضی,علوم,ادبیات\n", encoding="utf-8")
 
     result = load_students(file)
 
@@ -128,13 +126,10 @@ def test_load_students_header_only(tmp_path):
 
 
 def test_load_students_duplicate_name(tmp_path):
-    file = tmp_path / 'students.csv'
+    file = tmp_path / "students.csv"
     file.write_text(
-        'نام,ریاضی,علوم,ادبیات\n'
-        'رضا,16,17,18\n'
-        'رضا,19,18,17\n',
-        encoding='utf-8'
+        "نام,ریاضی,علوم,ادبیات\nرضا,16,17,18\nرضا,19,18,17\n", encoding="utf-8"
     )
 
-    with pytest.raises(ValueError, match='Duplicate student name'):
+    with pytest.raises(ValueError, match="Duplicate student name"):
         load_students(file)
