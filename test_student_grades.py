@@ -133,3 +133,13 @@ def test_load_students_duplicate_name(tmp_path):
 
     with pytest.raises(ValueError, match="Duplicate student name"):
         load_students(file)
+
+
+def test_load_students_with_utf8_bom(tmp_path):
+    file = tmp_path / "students.csv"
+
+    file.write_text("نام,ریاضی,علوم,ادبیات\nرضا,16,17,18\n", encoding="utf-8-sig")
+
+    result = load_students(file)
+
+    assert result == {"رضا": {"ریاضی": 16, "علوم": 17, "ادبیات": 18}}

@@ -5,7 +5,7 @@ SUBJECTS = ("ریاضی", "علوم", "ادبیات")
 
 def load_students(path):
     students = {}
-    with open(path, "r", encoding="utf-8", newline="") as csvfile:
+    with open(path, "r", encoding="utf-8-sig", newline="") as csvfile:
         reader = csv.DictReader(csvfile)
 
         required_columns = ("نام", *SUBJECTS)
@@ -61,7 +61,11 @@ def menu():
             print("CSV file contains no data rows.")
             return
     except FileNotFoundError:
-        print("students.csv not found")
+        print("CSV file not found.")
+        return
+
+    except ValueError as e:
+        print(f"Error: {e}")
         return
 
     while True:
