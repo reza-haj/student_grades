@@ -27,6 +27,10 @@ def load_students(path):
                 raise ValueError(
                     f'Missing student name at row {row_number}'
                 )
+            if name in students:
+                raise ValueError(
+                    f'Duplicate student name: {name!r}, row {row_number}'
+                )
             grades = {}
             for subject in SUBJECTS:
                 try :
@@ -66,7 +70,7 @@ def menu():
         print('\n' + '=' * 35)
         print('       STUDENT GRADE ANALYZER')
         print('=' * 35)
-
+        print('SUBJECTS : ریاضی - علوم - ادبیات ')
         print('1. Show students average')
         print('2. Show best student by subject')
         print('3. Show worst student by subject')
@@ -115,7 +119,7 @@ def menu():
             print('Invalid choice! Try again.')
 
 
-if __name__ == '__mail__':
+if __name__ == '__main__':
     menu()
         
 
